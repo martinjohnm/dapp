@@ -7,6 +7,7 @@ import React, { useMemo } from "react"
 
 import '@solana/wallet-adapter-react-ui/styles.css'
 import { Airdrop } from "./components/Airdrop"
+import { ShowBalance } from "./components/ShowBalance"
 
 
 
@@ -15,13 +16,14 @@ import { Airdrop } from "./components/Airdrop"
 
 function App() {
   return (
-    <ConnectionProvider endpoint={"http://api.devnet.solana.com"}>
+    <ConnectionProvider endpoint={"https://api.devnet.solana.com"}>
       <WalletProvider wallets={[]} autoConnect>
         <WalletModalProvider>
           <WalletMultiButton/>
           <WalletDisconnectButton/>
           <div>Hello</div>
-          <Airdrop/>
+          {/* <Airdrop/> */}
+          <ShowBalance/>
         </WalletModalProvider>
       </WalletProvider>
     </ConnectionProvider>
